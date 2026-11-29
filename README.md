@@ -1,5 +1,5 @@
-<h1 align="center"> TATU PARKOUR </h1>
-<p align="center"><img src="assets/capa.jpeg" width="200"></p>
+<p align="center"><img src="assets/titulo.png"></p>
+<p align="center"><img src="assets/capa.jpeg" width="300"></p>
 
   Tatu Parkour é um jogo de aventura e plataforma protagonizado por Tonny Tatu, um tatu um tanto desengonçado que está com vontade de comer uma torta de maçã.
 O problema? Ele percebe que não há mais maçãs na despensa!
