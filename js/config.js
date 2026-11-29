@@ -1,0 +1,4 @@
+const T=THREE,$=id=>document.getElementById(id),cv=$('c');
+var VF={on:0,st:0,sp:0,ig:null,im:null,hole:null,an:null,hold:0,tg:null,bag:null,ask:0,askPend:0,ctx:'',rm:null,rv:null,cb:null,sL:null,env:null,th:null,g:null,tb:0,gone:[],cp:null},BR={on:0,ask:0,solo:0,rocks:[]},HOLEF=0,HOLEQ=0,RUNHOLE=0,RUNLV=0;var CB=0,TM=0,TT={w:0};let save={rlvl:1,rintro:0,rbest:{},lvl:1,skin:0,sens:1,mus:.5,sfx:.7,coins:0,own:[],eq:{},tut:0,intro:0,td:0};
+try{Object.assign(save,JSON.parse(localStorage.getItem('tatu')||'{}'))}catch(e){}save.own=save.own||[];save.eq=save.eq||{};save.rbest=save.rbest||{};save.rlvl=save.rlvl||1;
+const store=()=>{try{localStorage.setItem('tatu',JSON.stringify(save))}catch(e){}};
