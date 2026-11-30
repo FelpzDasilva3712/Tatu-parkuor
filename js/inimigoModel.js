@@ -118,3 +118,80 @@ else if(t==13){const lv2=new T.MeshLambertMaterial({color:0xff6a1a,emissive:0xff
 else if(t==14){const A=(o,x,y,z,p,rx,ry,rz)=>{o.position.set(x,y,z);if(rx)o.rotation.x=rx;if(ry)o.rotation.y=ry;if(rz)o.rotation.z=rz;(p||g).add(o);return o},
  lv2=new T.MeshLambertMaterial({color:0xff6a1a,emissive:0xff4a10,emissiveIntensity:.8}),tip=new T.MeshBasicMaterial({color:0xffd24a}),dk2=cm(0x2a1a14),bl=cm(0xffd9a0),m2=cm(0xc8381a),gr1=cm(0xff5a4a),gr2=cm(0xffa890),tt=cm(0xfff4e0),gold=new T.MeshBasicMaterial({color:0xffc21a}),
  bd=new T.Group(),hd=new T.Group(),jw=new T.Group(),tl=new T.Group();A(bd,0,0,0);u.bd=bd;u.gm=lv2;u.hd=hd;u.jw=jw;u.tl=tl;u.sp=[];u.ts=[];u.lg=[];u.ey=[];u.gl=[[],[]];u.cr=[];
+ /* corpo: cadeia de segmentos para ondular */
+ let par=bd,pz=.3;for(let i=0;i<4;i++){const s=new T.Group();A(s,0,i==0?.34:0,i==0?.3:-.27,par);u.sp.push(s);const w=.58-i*.04,hh2=.32-i*.025;
+  A(box(w,hh2,.34,m),0,0,0,s);A(box(w*.6,.05,.28,dk2),0,hh2/2+.01,0,s);A(box(w*.9,.07,.3,bl),0,-hh2/2-.02,0,s);
+  for(const sx of[-1,1]){A(box(.06,.1,.12,lv2),sx*(w/2+.01),.02,0,s);A(box(.05,.05,.1,dk2),sx*(w/2+.01),-.08,0,s)}
+  const k=new T.Mesh(CG,dk2);A(k,0,hh2/2+.08,0,s);k.scale.set(.55,.6,.55);const kt=A(box(.05,.05,.05,tip),0,hh2/2+.16,0,s);u.cr.push(kt);par=s}
+ /* cauda */
+ A(tl,0,0,-.2,par);let tp=tl;for(let i=0;i<4;i++){const s=new T.Group();if(i)A(s,0,0,-.24,tp);else s.position.set(0,0,0),tp.add(s);u.ts.push(s);const w=.3-i*.05;A(box(w,w*.85,.28,m),0,-.02*i,-.12,s);A(box(w*.6,.04,.22,i%2?dk2:m2),0,w*.43-.02*i,-.12,s);A(box(w*.9,.05,.24,bl),0,-w*.42-.02*i,-.12,s);tp=s}
+ {const f=new T.Mesh(CG,lv2);A(f,0,0,-.34,tp,-1.5708);f.scale.set(.9,1.5,.9);const f2=new T.Mesh(CG,tip);A(f2,0,0,-.3,tp,-1.5708);f2.scale.set(.5,.9,.5);u.tf=[f,f2]}
+ /* cabeça */
+ A(hd,0,.02,.26,u.sp[0]);A(box(.54,.24,.42,m),0,0,.12,hd);A(box(.34,.04,.3,dk2),0,.14,.1,hd);A(box(.42,.17,.26,m),0,-.02,.4,hd);A(box(.36,.04,.1,m2),0,.08,.52,hd);A(box(.5,.06,.2,m2),0,.13,.28,hd);
+ for(const s of[-1,1]){A(box(.05,.05,.05,lv2),.07*s,.04,.55,hd);A(box(.03,.05,.03,tt),.1*s,-.08,.52,hd);const ey=new T.Group();A(ey,.21*s,.17,.12,hd);u.ey.push(ey);A(box(.17,.15,.17,m2),0,0,0,ey);A(box(.12,.12,.06,gold),0,.0,.085,ey);A(box(.035,.1,.04,dk2),0,0,.12,ey);A(box(.2,.05,.2,dk2),0,.1,-.01,ey,0,0,.25*s)}
+ A(jw,0,-.1,.14,hd);A(box(.44,.07,.4,m2),0,0,.2,jw);A(box(.34,.04,.3,bl),0,.04,.22,jw);for(const s of[-1,1])A(box(.03,.04,.03,tt),.1*s,.06,.38,jw);
+ u.mo=A(box(.28,.06,.3,lv2),0,-.03,.34,hd);
+ for(const s of[-1,1]){for(let i=0;i<3;i++){const gp=new T.Group();A(gp,.3*s,.04+i*.02,.02,hd);u.gl[s<0?0:1].push({g:gp,r:i});A(box(.26,.035,.09,i==1?gr1:gr2),.13*s,0,0,gp);A(box(.1,.035,.1,gr1),.3*s,0,0,gp);A(box(.04,.04,.04,tip),.37*s,0,0,gp);gp.rotation.z=(.35-i*.35);gp.userData.bz=gp.rotation.z}}
+ /* pernas */
+ for(const[x,z,sp2]of[[-.3,.3,0],[.3,.3,1],[-.28,-.3,2],[.28,-.3,3]]){const s=x<0?-1:1,l=new T.Group();A(l,x,.18,z,sp2<2?u.sp[0]:u.sp[2]);l.position.y=-.1;u.lg.push(l);A(box(.15,.12,.2,m),s*.09,0,0,l);A(box(.12,.2,.12,m2),s*.16,-.12,0,l);A(box(.22,.05,.24,dk2),s*.18,-.24,.04,l);for(const tx of[-.07,0,.07])A(box(.04,.04,.1,dk2),s*.18+tx,-.24,.2,l);A(box(.06,.06,.06,lv2),s*.24,-.02,0,l)}
+ hd.userData.pz=hd.position.z;
+ u.cf=t=>{const c=t%6.4,ph=c>3.2&&c<3.9?1:c>=3.9&&c<4.3?2:0,wt=ph==1?c-3.2:ph==2?c-3.9:0;salAnim({g,tm:t,x:0,y:0,z:0,ph,wt,mvOv:ph?0:1.1,cat:1},.016)}}
+else if(t==15){const sn=m,sn2=cm(0xdfe9f5),cl=cm(0x20242e),og=cm(0xff8a1f),og2=cm(0xe06a10),rd=cm(0xd8433a),rd2=cm(0x9a2a2a),bu=cm(0x3f6ab0),bu2=cm(0x8fb8f0),br=cm(0x5a3a1c),ice=new T.MeshBasicMaterial({color:0x9fe8ff}),bd=new T.Group();a(bd,0,0,0);u.bd=bd;
+ a(box(.84,.16,.84,sn2),0,.08,0,bd);a(box(1.06,.4,1.06,sn),0,.36,0,bd);a(box(.86,.14,.86,sn2),0,.63,0,bd);a(box(.62,.12,.62,sn2),0,.76,0,bd);a(box(.84,.32,.84,sn),0,.98,0,bd);a(box(.62,.12,.62,sn2),0,1.2,0,bd);
+ for(let i=0;i<3;i++)a(box(.11,.11,.06,cl),0,.86+i*.16,.43,bd);a(box(.16,.12,.1,sn2),.3,.3,.54,bd);a(box(.12,.1,.08,sn2),-.34,.46,.54,bd);
+ a(box(.92,.14,.92,rd),0,1.32,0,bd);a(box(.94,.05,.94,rd2),0,1.38,0,bd);const sc=new T.Group();a(sc,.3,1.3,.47,bd);u.sc=sc;a(box(.2,.5,.08,rd),0,-.25,0,sc);a(box(.21,.07,.09,rd2),0,-.1,0,sc);a(box(.2,.07,.09,rd2),0,-.36,0,sc);
+ const hd=new T.Group();a(hd,0,1.68,0,bd);u.hd=hd;a(box(.66,.46,.64,sn),0,0,0,hd);a(box(.52,.1,.52,sn2),0,-.26,0,hd);a(box(.5,.1,.5,sn2),0,.27,0,hd);u.ey=[];
+ for(const s of[-1,1]){u.ey.push(a(box(.15,.14,.06,ice),.15*s,.06,.33,hd));a(box(.2,.05,.05,cl),.15*s,.18,.33,hd,.4*s)}
+ a(box(.1,.1,.2,og),0,-.04,.42,hd);a(box(.07,.07,.2,og2),0,-.04,.58,hd);for(let i=-2;i<=2;i++)a(box(.06,.06,.05,cl),i*.08,-.15-(Math.abs(i)==2?0:.03),.33,hd);
+ a(box(.7,.18,.68,bu),0,.36,0,hd);a(box(.72,.07,.7,bu2),0,.28,0,hd);a(box(.52,.12,.5,bu),0,.5,0,hd);a(box(.18,.18,.18,sn2),0,.65,0,hd);
+ u.ar=[-1,1].map(s=>{const g2=new T.Group();a(g2,.5*s,1.0,0,bd);a(box(.7,.07,.07,br),.35*s,0,0,g2);a(box(.2,.05,.05,br),.68*s,.08,0,g2,.7*s);a(box(.18,.05,.05,br),.68*s,-.08,0,g2,-.7*s);g2.rotation.z=-.6*s;return g2});
+ u.hb=a(box(.42,.42,.42,sn),0,2.7,0,bd);for(const[x,y,z]of[[.22,.14,.22],[-.2,-.12,.22],[.12,.2,-.2]])a(box(.12,.12,.12,ice),x,y,z,u.hb);u.hb.visible=false}
+else if(t==16){const sh=cm(0xa86a2a),hi=cm(0xf2d896),mo=cm(0x4a1410),tt=cm(0xfff6e0),sd=cm(0xe6c27a),sd2=cm(0xc9a05a),wm=new T.Group();a(wm,0,0,0);u.wm=wm;u.sg=[];
+ for(let i=0;i<5;i++){const w=1.04-i*.06,gr=new T.Group();a(gr,0,.2+i*.34,0,wm);a(box(w,.32,w,m),0,0,0,gr);a(box(w+.07,.08,w+.07,i%2?sh:hi),0,.17,0,gr);for(const[x,z]of[[1,1],[-1,1]])a(box(.14,.2,.1,sh),x*w*.5,0,z*w*.5,gr);const k=a(new T.Mesh(CG,sh),0,.12,-w/2-.04,gr);k.rotation.x=-1.2;k.scale.set(.7,.8,.7);u.sg.push(gr)}
+ const hd=new T.Group();a(hd,0,1.98,.05,wm);u.hd=hd;hd.rotation.x=.3;a(box(.8,.55,.8,m),0,0,0,hd);a(box(.86,.1,.86,hi),0,.3,0,hd);a(box(.8,.1,.12,sh),0,.2,.4,hd);
+ a(box(.56,.34,.1,mo),0,-.02,.42,hd);for(let i=0;i<4;i++)a(box(.09,.14,.08,tt),-.21+i*.14,.14,.46,hd);
+ const jw=new T.Group();a(jw,0,-.2,.38,hd);u.jw=jw;a(box(.6,.14,.42,m),0,-.07,0,jw);a(box(.5,.06,.3,mo),0,.0,.02,jw);for(let i=0;i<4;i++)a(box(.09,.12,.08,tt),-.21+i*.14,.04,.2,jw);
+ u.ey=[];for(const s of[-1,1]){a(box(.16,.16,.08,wh),.3*s,.2,.38,hd);u.ey.push(a(box(.08,.1,.06,dk),.3*s,.19,.43,hd));(u.vbr=u.vbr||[]).push(a(box(.2,.05,.06,dk),.3*s,.34,.38,hd,-.3*s))}
+ u.ho=a(box(1.9,.05,1.9,sd2),0,.03,0);u.ho.visible=false;for(let i=0;i<8;i++){const q=i/8*6.283;a(box(.2,.12,.2,i%2?sd:sd2),Math.cos(q)*.95,.07,Math.sin(q)*.95,u.ho.parent)}
+ wm.visible=false;const md=new T.Group();a(md,0,0,0);u.md=md;a(box(.74,.16,.74,sd),0,.08,0,md);a(box(.44,.16,.44,sd2),0,.22,0,md);a(box(.16,.12,.16,hi),.14,.34,.05,md);a(box(.1,.1,.1,sh),-.12,.14,.4,md);a(box(.1,.08,.1,hi),.3,.1,-.28,md)}
+else if(t==12){const dk2=cm(0x5a3414),sh=cm(0x9a5a22),hi=cm(0xf2cc78),rd=cm(0xff5a2a),gw=new T.MeshLambertMaterial({color:0xff6a2a,emissive:0xff3a10,emissiveIntensity:.7}),bd=new T.Group();a(bd,0,0,0);u.bd=bd;
+ a(box(.92,.3,.9,m),0,.4,.3,bd);a(box(.72,.14,.7,sh),0,.62,.3,bd);a(box(.2,.1,.74,hi),0,.7,.3,bd);a(box(.5,.08,.5,hi),0,.67,.3,bd);for(const s of[-1,1]){a(box(.1,.1,.1,dk2),.14*s,.76,.5,bd);a(box(.04,.04,.04,mats.wh),.15*s,.8,.55,bd);a(box(.06,.06,.06,dk2),.34*s,.6,.62,bd);a(box(.06,.06,.06,dk2),.38*s,.58,.46,bd)}
+ for(let i=0;i<4;i++){const w=.86-i*.1;a(box(w,.26,.24,m),0,.38,-.12-i*.25,bd);a(box(w-.1,.12,.2,i%2?sh:hi),0,.54,-.12-i*.25,bd);a(box(w+.04,.06,.06,dk2),0,.32,-.24-i*.25,bd)}
+ for(let i=0;i<5;i++){const k=a(new T.Mesh(CG,sh),((i%2)-.5)*.34,.78,.1-i*.2,bd);k.scale.set(.7,.7,.7)}
+ a(box(.5,.16,.3,dk2),0,.34,.78,bd);a(box(.3,.08,.1,rd),0,.3,.9,bd);
+ for(const s of[-1,1]){a(box(.16,.16,.5,m),.4*s,.38,.95,bd);a(box(.2,.2,.14,sh),.42*s,.4,.72,bd);const cl=new T.Group();a(cl,.5*s,.42,1.3,bd);a(box(.34,.22,.36,m),0,0,0,cl);a(box(.38,.08,.3,hi),0,.13,0,cl);a(box(.12,.16,.4,sh),.1*s,0,.34,cl);a(box(.1,.12,.36,dk2),-.1*s,0,.32,cl);a(box(.06,.1,.12,hi),.1*s,0,.56,cl);u.cl=(u.cl||[]).concat(cl);
+  for(const z of[.4,.15,-.1,-.35]){const l=new T.Group();a(l,.5*s,.3,z+.1,bd);a(box(.44,.09,.09,m),.22*s,0,0,l);a(box(.09,.34,.09,sh),.44*s,-.14,0,l);a(box(.14,.06,.14,dk2),.46*s,-.32,.02,l);u.l.push(l)}}
+ const t1=new T.Group();a(t1,0,.5,-.5,bd);u.t1=t1;a(box(.28,.28,.4,m),0,0,-.2,t1);a(box(.32,.1,.12,sh),0,0,-.08,t1);a(box(.1,.1,.3,hi),0,.16,-.2,t1);const t2=new T.Group();a(t2,0,0,-.4,t1);u.t2=t2;a(box(.24,.24,.4,m),0,0,-.2,t2);a(box(.28,.1,.12,sh),0,0,-.08,t2);const t3=new T.Group();a(t3,0,0,-.4,t2);u.t3=t3;a(box(.22,.22,.4,m),0,0,-.2,t3);a(box(.26,.1,.12,sh),0,0,-.08,t3);a(box(.3,.3,.28,gw),0,0,-.52,t3);a(new T.Mesh(CG,dk2),0,0,-.8,t3).rotation.x=-1.57;t1.rotation.x=.8;t2.rotation.x=.9;t3.rotation.x=.9}
+else{const A=(o,x,y,z,p,rx,ry,rz)=>{o.position.set(x,y,z);if(rx)o.rotation.x=rx;if(ry)o.rotation.y=ry;if(rz)o.rotation.z=rz;(p||g).add(o);return o},
+ sk1=cm(0xa9b968),sk2=cm(0x86994a),sk3=cm(0xcfdc8c),bel=cm(0xf0e2b0),bel2=cm(0xd8c48a),sh1=cm(0x4f8a3c),sh2=cm(0x3d6f30),sh3=cm(0x78b455),pl=cm(0xc9a45c),pl2=cm(0xe6c883),rim=cm(0x6a4a28),rim2=cm(0x8a6232),bone=cm(0xf4ecd0),bk=cm(0x23261c),pk=cm(0xff9a9a),moss=cm(0x6fbf4a),moss2=cm(0x4a9a36),cap=cm(0xe8503a),glw=new T.MeshBasicMaterial({color:0xffb23a}),
+ bd=new T.Group(),sk=new T.Group(),gl=new T.Group(),hd=new T.Group(),hh=new T.Group(),tl=new T.Group(),t2=new T.Group();A(bd,0,0,0);u.bd=bd;u.sk=sk;u.gl=gl;u.hd=hd;u.hh=hh;u.tl=tl;u.t2=t2;u.lg=[];u.ey=[];
+ /* plastron e borda */
+ A(box(1.0,.1,1.1,bel),0,.2,0,bd);A(box(1.08,.05,1.18,bel2),0,.15,0,bd);A(box(1.34,.14,1.34,rim),0,.36,0,bd);
+ for(const[x,z]of[[.64,.64],[-.64,.64],[.64,-.64],[-.64,-.64],[0,.68],[0,-.68],[.68,0],[-.68,0]])A(box(.14,.1,.14,rim2),x*.97,.36,z*.97,bd);
+ /* carapaça em camadas com placas */
+ A(box(1.2,.2,1.2,sh1),0,.52,0,bd);for(const s of[-1,1])for(let i=-1;i<=1;i++){A(box(.06,.15,.3,i%2?pl:pl2),.61*s,.52,i*.36,bd);A(box(.3,.15,.06,i%2?pl2:pl),i*.36,.52,.61*s,bd)}
+ A(box(1.0,.18,1.0,sh2),0,.7,0,bd);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){if(i==1&&j==-1)continue;A(box(.27,.05,.27,(i+j)%2?pl:pl2),i*.31,.8,j*.31,bd)}
+ A(box(.74,.16,.74,sh1),0,.86,0,bd);for(const[x,z]of[[.19,.19],[-.19,.19],[.19,-.19],[-.19,-.19]])A(box(.28,.05,.28,(x*z>0)?pl2:pl),x,.95,z,bd);
+ A(box(.42,.1,.42,sh3),0,.99,0,bd);A(box(.24,.05,.24,pl2),0,1.05,0,bd);
+ /* musgo e cogumelo */
+ A(box(.22,.07,.22,moss),.31,.86,-.31,bd);A(box(.12,.08,.12,moss2),.36,.9,-.26,bd);A(box(.1,.06,.1,moss2),.25,.9,-.37,bd);A(box(.08,.13,.08,bone),.3,.95,-.28,bd);A(box(.22,.07,.22,cap),.3,1.03,-.28,bd);A(box(.06,.03,.06,bone),.35,1.07,-.28,bd);A(box(.05,.03,.05,bone),.25,1.07,-.3,bd);
+ /* espinhos (aparecem no casco) e brilho da borda */
+ A(sk,0,.95,0,bd);for(let i=0;i<6;i++){const q=i/6*6.283,k=new T.Mesh(CG,bone);A(k,Math.cos(q)*.5,.05,Math.sin(q)*.5,sk,Math.sin(q)*.5,0,-Math.cos(q)*.5);k.scale.set(.8,.95,.8)}{const k=new T.Mesh(CG,bone);A(k,0,.12,0,sk);k.scale.set(1.1,1.5,1.1)}
+ for(const s of[-1,1]){const k=new T.Mesh(CG,bone);A(k,.7*s,-.45,0,sk,0,0,-1.2*s);k.scale.set(.8,.9,.8);const k2=new T.Mesh(CG,bone);A(k2,0,-.45,.7*s,sk,1.2*s,0,0);k2.scale.set(.8,.9,.8)}
+ A(gl,0,.44,0,bd);A(box(1.38,.04,.04,glw),0,0,.68,gl);A(box(1.38,.04,.04,glw),0,0,-.68,gl);A(box(.04,.04,1.38,glw),.68,0,0,gl);A(box(.04,.04,1.38,glw),-.68,0,0,gl);
+ /* pescoço e cabeça */
+ A(hd,0,.4,.5,bd);A(box(.34,.3,.4,sk1),0,.04,.2,hd);A(box(.28,.06,.34,sk3),0,-.12,.2,hd);A(box(.3,.05,.36,sk2),0,.2,.2,hd);A(hh,0,.1,.5,hd);
+ A(box(.46,.38,.46,sk1),0,0,0,hh);A(box(.3,.06,.34,sk2),0,.21,0,hh);A(box(.3,.2,.24,sk1),0,-.07,.32,hh);A(box(.3,.1,.06,sk3),0,-.1,.46,hh);A(box(.34,.06,.3,sk3),0,-.2,.28,hh);
+ A(box(.05,.05,.04,bk),-.08,0,.46,hh);A(box(.05,.05,.04,bk),.08,0,.46,hh);A(box(.28,.03,.06,bk),0,-.15,.44,hh);A(box(.03,.04,.06,bk),-.15,-.13,.44,hh);A(box(.03,.04,.06,bk),.15,-.13,.44,hh);
+ for(const s of[-1,1]){A(box(.09,.06,.03,pk),.22*s,-.05,.24,hh);const ey=new T.Group();A(ey,.24*s,.08,.12,hh);u.ey.push(ey);A(box(.16,.18,.12,mats.wh),0,0,0,ey);A(box(.09,.13,.06,bk),.01*s,-.01,.05,ey);A(box(.035,.035,.03,mats.wh),.03*s,.03,.09,ey);}
+ for(const s of[-1,1]){A(box(.2,.06,.15,sk2),.24*s,.2,.12,hh,0,0,-.3*s)}
+ /* pernas com garras */
+ for(const[x,z]of[[-.5,.38],[.5,.38],[-.5,-.38],[.5,-.38]]){const l=new T.Group();A(l,x,.28,z,bd);u.lg.push(l);A(box(.3,.3,.32,sk1),0,-.08,0,l);A(box(.34,.1,.42,sk2),0,-.26,.04,l);for(const cx of[-.1,0,.1])A(box(.06,.05,.1,bone),cx,-.29,.27,l);A(box(.22,.06,.26,sk3),0,.08,0,l)}
+ /* cauda */
+ A(tl,0,.3,-.62,bd);A(box(.22,.2,.3,sk1),0,0,-.15,tl);A(box(.14,.06,.2,sk2),0,.1,-.15,tl);A(t2,0,0,-.3,tl);A(box(.16,.16,.26,sk1),0,0,-.13,t2);A(box(.1,.1,.16,sk2),0,0,-.3,t2);
+ sk.scale.setScalar(.01);gl.scale.setScalar(.01);
+ u.cf=t=>{const sv=Math.max(0,Math.min(1,Math.sin(t*.9)*2.2));turAnim({g,tm:t,x:0,y:0,z:0,sv,mvOv:1.5*(1-sv),cat:1},.016)}}
+if(t==7){}
+else if(t==8){const wt2=cm(0xffffff);for(let i=0;i<4;i++){const k=a(new T.Mesh(CG,cm(0xd8fbff)),(i%2-.5)*.4,.78,-.1-(i>>1)*.3);k.scale.setScalar(.8)}a(box(.9,.1,.5,cm(0xe8503a)),0,.78,.28);a(box(.2,.2,.2,wt2),0,.4,-.5)}
+
+return g}
